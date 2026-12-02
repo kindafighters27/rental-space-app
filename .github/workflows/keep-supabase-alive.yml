@@ -10,10 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Send request to Supabase REST API
-        run: |
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X GET https://vqreuxfcpiomsvmrqgvl.supabase.co/rest/v1/poker_bookings?select=id\&limit=1 -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}")
-          echo "HTTP Status: $HTTP_STATUS"
-          if [ "$HTTP_STATUS" -ne 200 ]; then
-            echo "Failed to connect to Supabase"
-            exit 1
-          fi
+        run: curl -s -o /dev/null -w "%{http_code}\n" "https://vqreuxfcpiomsvmrqgvl.supabase.co/rest/v1/poker_bookings?select=id&limit=1" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" | grep -q "200"
