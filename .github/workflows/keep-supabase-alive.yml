@@ -11,6 +11,6 @@ jobs:
     steps:
       - name: Send request to Supabase REST API
         run: |
-          code=$(curl -s -o /dev/null -w "%{http_code}" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" https://vqreuxfcpiomsvmrqgvl.supabase.co/rest/v1/poker_bookings?select=id)
+          code=$(curl -s -o /dev/null -w "%{http_code}" -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" "https://vqreuxfcpiomsvmrqgvl.supabase.co/rest/v1/")
           echo "HTTP Status: $code"
           test "$code" = "200"
