@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     // オーナー宛てへの「新規予約通知」メール（1通のみ）
     await resend.emails.send({
       from: 'COCOKARA システム通知 <onboarding@resend.dev>',
-      to: ['kindafaighters27@gmail.com'], // ※登録されているご自身のメールアドレス
+      to: ['kindafighters27@gmail.com'], // ※登録されているご自身のメールアドレス
       subject: `【新規仮予約】${name}様 (${date} ${startTime}〜)`,
       html: `
         <div style="font-family: sans-serif; line-height: 1.6; color: #333;">
